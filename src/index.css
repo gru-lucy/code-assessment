@@ -1,0 +1,44 @@
+@import 'tailwindcss';
+
+body {
+  margin: 0;
+  min-height: 100vh;
+}
+
+@page {
+  size: letter;
+  margin: 0;
+}
+
+.export-mode {
+  background: white;
+}
+
+.export-mode .resume-document {
+  gap: 0;
+}
+
+.export-mode .resume-page {
+  box-shadow: none;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+@media print {
+  body {
+    background: white;
+  }
+
+  .resume-document {
+    gap: 0;
+  }
+
+  .resume-page {
+    box-shadow: none;
+    width: 8.5in;
+    height: 11in;
+    max-height: 11in;
+    margin: 0;
+    padding: var(--resume-margin-top) var(--resume-margin-x) var(--resume-margin-bottom);
+  }
+}

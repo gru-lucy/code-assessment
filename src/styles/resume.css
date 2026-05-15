@@ -1,0 +1,243 @@
+@import url('https://themes.googleusercontent.com/fonts/css?kit=3qINvnjb346LubKDfLRn69t6G6Z1RrRfgULZ1AHo7mPOfsfM6rvuuu7h1pY3r_-A');
+
+/* Layout settings: line-height 1.15, margins 10mm L/R & 12mm T/B, compact entry spacing */
+:root {
+  --resume-line-height: 1.35;
+  --resume-margin-x: 10mm;
+  --resume-margin-top: 12mm;
+  --resume-margin-bottom: 10mm;
+  --resume-entry-gap: 0;
+  --resume-job-gap: 10px;
+}
+
+.resume-document {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+
+.resume-measure {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  width: 8.5in;
+  padding: 0 var(--resume-margin-x);
+  box-sizing: border-box;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.resume-page-probe {
+  position: absolute;
+  left: -9999px;
+  visibility: hidden;
+}
+
+.resume-block {
+  margin: 0;
+  padding: 0;
+}
+
+.resume-page {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  width: 8.5in;
+  height: 11in;
+  min-height: 11in;
+  max-height: 11in;
+  overflow: hidden;
+  margin-left: auto;
+  margin-right: auto;
+  padding: var(--resume-margin-top) var(--resume-margin-x) var(--resume-margin-bottom);
+  background-color: #ffffff;
+  font-family: 'Proxima Nova', 'Montserrat', system-ui, sans-serif;
+  color: #262626;
+  line-height: var(--resume-line-height);
+  orphans: 2;
+  widows: 2;
+  page-break-after: always;
+  break-after: page;
+}
+
+/* Keeps bottom margin visible — content clips inside, not over padding */
+.resume-page-content {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.resume-page:last-child {
+  page-break-after: auto;
+  break-after: auto;
+}
+
+.resume-section + .resume-section {
+  margin-top: var(--resume-entry-gap);
+}
+
+.resume-entry + .resume-entry {
+  margin-top: var(--resume-entry-gap);
+}
+
+.resume-block.resume-job-gap {
+  margin-top: var(--resume-job-gap);
+}
+
+.resume-name {
+  margin: 0;
+  padding: 0;
+  font-size: 36pt;
+  font-weight: 400;
+  line-height: 1;
+  text-align: center;
+  color: #000000;
+  font-family: 'Proxima Nova', 'Montserrat', system-ui, sans-serif;
+}
+
+.resume-title {
+  margin: 0;
+  padding: 0;
+  font-size: 18pt;
+  font-weight: 400;
+  line-height: var(--resume-line-height);
+  text-align: center;
+  color: #262626;
+}
+
+.resume-divider {
+  margin: 0;
+  padding: 0;
+  border-top: 1pt solid #000000;
+  border-bottom: 3pt solid #000000;
+  line-height: 1;
+  height: 0;
+}
+
+.resume-contact {
+  margin-top: 3px;
+  padding: 0 0 8pt 0;
+  font-size: 10pt;
+  font-weight: 700;
+  line-height: 1;
+  text-align: center;
+  color: #262626;
+}
+
+.resume-section-title {
+  margin: 12px 0;
+  padding: 0;
+  font-size: 16pt;
+  font-weight: 700;
+  line-height: 1;
+  text-align: left;
+  color: #000000;
+}
+
+.resume-body {
+  margin: 0;
+  padding: 0;
+  font-size: 11pt;
+  font-weight: 400;
+  line-height: var(--resume-line-height);
+  color: #262626;
+}
+
+.resume-summary {
+  margin: 0;
+  padding: 0;
+  font-size: 11pt;
+  font-weight: 400;
+  line-height: var(--resume-line-height);
+  text-align: justify;
+  color: #262626;
+}
+
+.resume-list {
+  margin: 0;
+  padding: 0;
+  list-style-type: disc;
+  padding-left: 0;
+}
+
+.resume-list > li {
+  margin-left: 36pt;
+  padding: 0;
+  font-size: 11pt;
+  line-height: var(--resume-line-height);
+  text-align: left;
+  color: #262626;
+}
+
+.resume-list > li::marker {
+  font-size: 11pt;
+}
+
+.resume-job-company {
+  margin: 0;
+  padding: 0;
+  font-size: 14pt;
+  font-weight: 700;
+  line-height: var(--resume-line-height);
+  color: #262626;
+}
+
+.resume-job-location {
+  font-size: 10pt;
+  font-weight: 400;
+  font-style: italic;
+  line-height: var(--resume-line-height);
+}
+
+.resume-job-company .resume-body {
+  font-size: 14pt;
+  font-weight: 700;
+}
+
+.resume-job-role {
+  margin: 0;
+  padding: 0;
+  font-size: 11pt;
+  font-weight: 700;
+  line-height: var(--resume-line-height);
+  color: #434343;
+}
+
+.resume-job-dates {
+  margin: 0;
+  padding: 0;
+  font-size: 11pt;
+  font-weight: 400;
+  line-height: var(--resume-line-height);
+  color: #262626;
+}
+
+.resume-job-dates-muted {
+  color: #434343;
+}
+
+.resume-edu-location {
+  font-size: 12pt;
+  font-style: italic;
+  font-weight: 400;
+  line-height: var(--resume-line-height);
+}
+
+.resume-edu-dates {
+  font-size: 10pt;
+  font-weight: 400;
+  line-height: var(--resume-line-height);
+  color: #262626;
+}
+
+.resume-bold {
+  font-weight: 700;
+  color: #262626;
+}
+
+.resume-tech-label {
+  font-weight: 700;
+  color: #262626;
+}
