@@ -1,0 +1,72 @@
+{
+  "name": "resume-bot",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Resume builder with JSON editor and PDF export",
+  "type": "module",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "dev": "node init && vite",
+    "build": "node init && vite build",
+    "lint": "eslint .",
+    "preview": "vite preview",
+    "pdf-server": "python python/server.py",
+    "electron:dev": "concurrently -k \"vite --port 5173 --strictPort\" \"cross-env ELECTRON_DEV_VITE=1 wait-on http://127.0.0.1:5173 && cross-env ELECTRON_DEV_VITE=1 VITE_DEV_SERVER_URL=http://127.0.0.1:5173 electron .\"",
+    "electron:build": "npm run build && electron-builder",
+    "desktop": "npm run electron:build"
+  },
+  "dependencies": {
+    "express": "^5.2.1",
+    "react": "^19.2.6",
+    "react-dom": "^19.2.6"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@tailwindcss/vite": "^4.3.0",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^6.0.1",
+    "concurrently": "^9.2.1",
+    "cross-env": "^10.1.0",
+    "electron": "^40.8.0",
+    "electron-builder": "^26.8.1",
+    "eslint": "^10.3.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-react-refresh": "^0.5.2",
+    "globals": "^17.6.0",
+    "tailwindcss": "^4.3.0",
+    "vite": "^8.0.12",
+    "wait-on": "^9.0.4"
+  },
+  "build": {
+    "appId": "com.resumebot.app",
+    "productName": "Resume Bot",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "python",
+        "to": "python",
+        "filter": [
+          "**/*"
+        ]
+      }
+    ],
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "signAndEditExecutable": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  }
+}
